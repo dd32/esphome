@@ -214,6 +214,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `dfrobot_sen0395/` (API driver and case runner)
 - `display_recorder/` (recording fake display component, test image writer, scene package, host checker)
 - `ds248x_sim/` (DS2482-800 simulator, configs, driver)
+- `e131/` (hand-built sACN sender with several sources, pixel change monitor, ESP32 and ESP8266 packages, scenario
+  scripts for arbitration, handoff and omitted slots, runner and summaries)
 - `entity_icons/` (icon and device class readback over the API, MQTT discovery, web_server and dump_config, with a
   comparer)
 - `entity_transport/trcheck.py` (remote entity values against the sender's)
@@ -266,6 +268,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `i2s_loopback/` (I2S microphone loopback with a DC generator)
 - `improv/` (Improv serial and BLE clients, serial scan reply dump, open AP config, package and runner, USB Serial/JTAG
   heap and log burst configs, console write stress, log burst checker)
+- `improv_max/` (max-size Improv frame and back-to-back request clients, dense log burst package with ESP8266, C3 and
+  RP2 configs, console ring size probe, burst checker, runners with a preferences erase between rounds)
 - `interval/` (plain and delayed interval package, timing summary and runner)
 - `ipv6_boot/` (milestone probe header with a netif fault injection wrap, base config with busy loop and injection
   add-ons, runner and analyzer)
