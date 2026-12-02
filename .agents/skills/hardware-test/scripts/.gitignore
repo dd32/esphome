@@ -32,6 +32,11 @@ canopen/*-a.txt
 canopen/*-b.txt
 canopen/*-events.txt
 cc1101_long/*.log
+change_triggers/*.err
+change_triggers/*.json
+change_triggers/*.log
+change_triggers/*.out
+change_triggers/*.txt
 climate_ir_loop/*-*.txt
 climate_ir_loop/*-frames.json
 climate_ir_loop/whirlpool/w??base.yaml
@@ -80,6 +85,8 @@ improv/*.log
 interval/ivl*.yaml
 ld2420_sim/ldenergy*.yaml
 ld2420_sim/ldsimple*.yaml
+ld2451_sim/*.log
+ld2451_sim/*.txt
 led_driver_sniff/led*.yaml
 length_frame_reader/*.json
 length_frame_reader/*.log
@@ -144,6 +151,8 @@ secrets.yaml
 sensor_filters/sf?*.yaml
 serial_proxy/*.log
 serial_proxy/*.txt
+smt100_sim/*.log
+smt100_sim/*.txt
 speaker_idle/*.flac
 speaker_idle/*.log
 speaker_idle/*.wav

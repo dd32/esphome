@@ -168,6 +168,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `api_outgoing/` (wake cycle and Wi-Fi drop timing readers)
 - `app_lists/` (17 type entity package with sub-devices and areas, API listing and command driver, `/events` and
   dump_config normalisers)
+- `atm90e32_sim/` (fake ATM90E32 with per register access counts, three-hub scenario runner with malloc counts,
+  ESP32-S3 and ESP8266 wrappers, size configs)
 - `att_reorder/` (Read By Type reorder wrapper for the proxy, GATT servers, service reader, table, read and notify
   check, runner)
 - `automation_trace/` (automation marker trace driver and runner)
@@ -196,6 +198,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `cc1101_long/` (long packet and lambda length driver for two CC1101 radios, begin_tx in packet mode, async serial OOK
   package and driver)
 - `cc1101_sleep/` (register and PATABLE snapshot header, sleep and setter checks)
+- `change_triggers/` (fan, light and cover trigger package with raw callback counters, scripted and seeded soak driver,
+  runner, log normaliser and soak summary)
 - `climate_ir_fuzz/` (climate IR decoder fuzz for the C++ unit tests)
 - `climate_ir_loop/` (climate IR loopback over the API: step driver, frame splitter and comparer, one-pin loopback board
   packages for the ESP32 and the D1 mini, whirlpool per-model runner)
@@ -263,6 +267,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
   and runner)
 - `ld2450/` (zone number driver, loopback harness driver with number and binary sensor states and TX frame summarizer,
   frame stream harness with presence hold and link loss drivers, BT MAC driver)
+- `ld2451_sim/` (LD2451 frame builder and simulator on a virtual_uart with per case checks and an idle soak, config
+  generator, host frame printer)
 - `led_driver_sniff/` (SPI slave capture header with selftest, config generator, window comparer and runner)
 - `length_frame_reader/` (ld2410 and tuya frame injection on a UART loopback, bare reader package, Run driver, real
   sensor soak)
@@ -341,6 +347,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
   Home Assistant and wizard drivers)
 - `smp_udp_ota/` (SMP reset fault injector, OTA runner, per mode result check, MCUboot swap limit, running image check
   and slot blanking UF2, Thread device config)
+- `smt100_sim/` (SMT100 model on a virtual_uart with late, cut and malformed answers, loop state sampling, capture
+  analyzer)
 - `speaker_idle/` (speaker IDLE stack timeline with an I2S loopback through the GPIO matrix on one S3, end of sound
   click marker, media set writer, phase driver, runner, metrics and dropout summaries)
 - `speaker_media_player/` (API player driver, pipeline task case runner)
