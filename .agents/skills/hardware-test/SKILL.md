@@ -217,6 +217,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `entity_icons/` (icon and device class readback over the API, MQTT discovery, web_server and dump_config, with a
   comparer)
 - `entity_transport/trcheck.py` (remote entity values against the sender's)
+- `esp32_camera/` (ESP32-S3-ETH OV5640 package with control numbers and heap logging, SCCB and pin diagnostics, API
+  driver for quality, frame size and stream timing)
 - `esp8266_edges/` (GPIO edge logger and 8N1 decoder, `jsn_sr04t` probe and counters, I2C bus sniffer and decoder, SDA
   unstick, VL53L1X register logger)
 - `esp8266_flash_prefs/` (Wi-Fi scan versus flash erase repro, interrupt load during the flash sync, reset and restore
@@ -234,6 +236,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
   on-device FLAC decode benchmark with ESP32 and S3 configs, flow runner, hash check and PR against base comparer)
 - `gatt_uuid/` (GATT UUID form server, lister and comparer through a proxy)
 - `gpio_hold/` (ISR pin hold self test with ESP32 and S3 configs)
+- `haier_hon/` (hOn air conditioner simulator on the USB bridge UART, config generator with run-time control method
+  buttons, preset, airflow, hvac_action and alarm scenario driver and runner)
 - `heap_alloc/` (operator new caller recorder, dump saver and decoder, cover cycle driver)
 - `homeassistant_button/` (raw plaintext API client for action calls and wizard inputs, package and runner)
 - `homeassistant_light/` (direct bulb driver, held-report case driver)
@@ -254,6 +258,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
   config)
 - `i2c_sim/sht3x/` (two fake SHT3x with reset busy window, heater, disconnect and fault timeline plus a seeded soak)
 - `i2c_sim/sy6970/` (fake SY6970 and BQ25896 register files with a scripted status and ADC timeline)
+- `i2c_sim/touch_hubs/` (fake MPR121, CAP1188, SX1509 and TTP229-LSF register files with RDM6300 frames on a
+  virtual_uart and a checked step timeline, older D1 mini file with fake ttp229_bsf pins, generator and runner)
 - `i2c_slave/` (D1 mini slave and BK7238 master configs)
 - `i2c_wire_ab/` (I2C wire token streams from host stubs, GPIO sniffers and an in-firmware target, `mux/` simulated
   TCA9548A host harness, device sweep, target and comparers)
@@ -293,6 +299,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `mcp251xfd/` (CAN FD loopback stream, queue, TX object, forced mode, chip reset and CS counter harness, package with
   loopback, CLASSIC window and bus-off configs, runner)
 - `mdns/` (unicast mDNS dump, hammer and latency)
+- `mipi_csi/` (ESP32-P4 camera base and trigger packages, NVS burst package, variant runner, single image and stream
+  driver, NVS burst driver, OTA loop while streaming)
 - `modem/` (button and sensor driver over the plaintext API, also used for the BLE MIDI boards, AT commands for the UART
   passthrough; SIM7670G and SIM7080G CFUN fallback configs with a PPP traffic button, flash, reboot and disable flow,
   OTA flow, AT line filter, USB AT port client)
@@ -361,6 +369,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `sx127x_sim/` (fake SX1276, SX126x and SX1231, two radios on a simulated air, SPI byte stream recorder and comparer,
   SX1231 SPI record runner and comparer)
 - `tca9548a_real/` (mux scan, Wire transaction trace, soft watchdog runner)
+- `tcp_uart/` (multi-client harness component with a request/reply responder on a UART wire or an in-memory pair,
+  ESP32 and ESP8266 wire configs, tagged Python clients for load, pool, allow list, idle timeout, churn and stopread)
 - `tcpbench/` (TCP and UDP throughput component, host bench, P4-WIFI6 builds, round runner, summary, C6 co-processor
   update)
 - `trf7962a_sim/` (fake TRF7962A behind the SPI bus with a scenario phase table)
@@ -371,6 +381,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
   S31 configs, runner)
 - `uart_parity/` (raw 8N1/8E1 termios reader, 8E1 receiver model, frame classifier, shelly_dimmer packages)
 - `uart_sim/` (API driver and flash, capture and drive runner for the simulated UART sensors)
+- `uart_sim/dsmr/` (DSMR and Luxembourg telegram builders and serial meter, config generator, case and soak driver over
+  the API)
 - `uart_sim/duco/` (Duco box model, config generator, runner; virtual_uart box models for node types and per-node mode,
   time remaining and flow level, with a config generator, select driver, checker and runner)
 - `uart_sim/frame_format/` (LengthFrameReader case generator for six components on virtual_uart buses, step player with
