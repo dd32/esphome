@@ -36,6 +36,9 @@ climate_ir_loop/*-*.txt
 climate_ir_loop/*-frames.json
 climate_ir_loop/whirlpool/w??base.yaml
 climate_ir_loop/whirlpool/w??pr.yaml
+current_based_sim/*.log
+current_based_sim/*.out
+current_based_sim/api-*.txt
 display_recorder/*.png
 display_recorder/*.txt
 esp8266_edges/*-cap.txt
@@ -45,6 +48,12 @@ esp8266_flash_prefs/*-cap.err
 esp8266_flash_prefs/*-ping.txt
 esp8266_flash_prefs/*-results.txt
 esp8266_flash_prefs/*.log
+esp_web_tools/chrome-profile*/
+esp_web_tools/logs/
+esp_web_tools/node_modules/
+esp_web_tools/package*.json
+esp_web_tools/shots/
+esp_web_tools/www/
 espnow_link/*.err
 espnow_link/*.log
 ezo_fake_bus/ezo?*.yaml
@@ -75,6 +84,9 @@ log_str_tables/*-cap.txt
 log_str_tables/*.log
 log_str_tables/*.norm
 log_str_tables/l[0-9][pbq]*.yaml
+logger_on_message/*.log
+logger_on_message/*.out
+logger_on_message/*.txt
 lvgl_snapshot/*.png
 lvgl_snapshot/*.txt
 lzss_link/*.err
@@ -128,6 +140,12 @@ secrets.yaml
 sensor_filters/sf?*.yaml
 serial_proxy/*.log
 serial_proxy/*.txt
+speaker_idle/*.flac
+speaker_idle/*.log
+speaker_idle/*.wav
+speaker_idle/cap-*.txt
+speaker_idle/drv-*.txt
+speaker_idle/spkidle*.yaml
 sun/sunesp*.yaml
 sx127x_sim/*pair/
 tca9548a_real/*-cap.txt
