@@ -11,12 +11,12 @@ One file per component, named after it:
 - [`change_triggers.md`](change_triggers.md): fan, light and cover change triggers in one config against raw callback counts, scripted steps, restore boot and a seeded soak
 - [`cover_triggers.md`](cover_triggers.md): cover state triggers in order over the API, restore boot, re-entry and publish cost
 - [`current_based.md`](current_based.md): current_based cover with simulated relays, position and current, learned durations, malfunction and flash write checks
-- [`cse7766.md`](cse7766.md): Sonoff S31 and Athom plug parser checks over the API
-- [`e131.md`](e131.md): sACN source arbitration, handoff cases with a runner-up, omitted slots, malformed packets and a corrupted ACN packet identifier
+- [`cse7766.md`](cse7766.md): Sonoff S31 and Athom plug parser checks over the API, plug counters and reboots, simulated chip with tagged frame cases and a parser model
+- [`e131.md`](e131.md): sACN source arbitration, handoff cases with a runner-up, omitted slots, malformed packets and a corrupted ACN packet identifier, malformed packets
 - [`espnow.md`](espnow.md): ESP8266 broadcast receive, packet_interface compression over UDP and ESP-NOW
 - [`filesystem.md`](filesystem.md): filesystem base class with a removable RAM disk and a heap-free fake filesystem, media change, remount and shutdown checks
 - [`fan_triggers.md`](fan_triggers.md): fan change triggers with nested calls over the API, restore boot and publish cost
-- [`hdmi_cec.md`](hdmi_cec.md): two-board wire
+- [`hdmi_cec.md`](hdmi_cec.md): two-board wire, SLWF-08 single node against a monitor and a real CEC TV (send_as, injected receive, UART transmit stream)
 - [`haier.md`](haier.md): hOn climate against a simulated air conditioner on the USB bridge UART: presets in both control methods, airflow, hvac_action from Big Data, alarm entities, protocol reset and throttle
 - [`http_request.md`](http_request.md): update manifest URL changed at run time, every setter shape, a swap under a running check, non-blocking request actions with loop gap, queue, cancel and reboot checks, OTA request cases with basic auth and MD5 sources, LibreTiny http_request, update and OTA on the RTL8720C
 - [`ld2420.md`](ld2420.md): hub setup and sensor states with a simulated module on a UART0 loopback (energy and simple mode)
@@ -45,7 +45,7 @@ One file per component, named after it:
 - [`homeassistant.md`](homeassistant.md): light platform mirrored from a local Home Assistant, held reports versus later calls, wizard-linked entities on every platform, homeassistant switch on a script with a host build, on_client_synced ordering and shutdown flows on a real board
 - [`usb_audio.md`](usb_audio.md): USB audio speaker and microphone, the usb_host FIFO split, and Music Assistant playback through sendspin, Sendspin source (microphone upload) with FLAC and PCM, speaker IDLE and drain() timing on the ESP32-P4 host port
 - [`dfrobot_sen0395.md`](dfrobot_sen0395.md): SEN0395 mmWave command flow, module quirks and overlong lines through its error reply
-- [`speaker.md`](speaker.md): media player pipeline tasks on the Connect AUX-2 with the `speaker` platform player, FLAC stream changes and announcements without a DAC, FLAC decode benchmark on the device with embedded clips, speaker IDLE stack timeline with an I2S loopback, rtttl sharing a speaker with speaker_source
+- [`speaker.md`](speaker.md): media player pipeline tasks on the Connect AUX-2 with the `speaker` platform player, FLAC stream changes and announcements without a DAC, FLAC decode benchmark on the device with embedded clips, speaker IDLE stack timeline with an I2S loopback, rtttl sharing a speaker with speaker_source, S3-BOX-3 wake word reload with on-device WAVs
 - [`web_server.md`](web_server.md): state SSE stress and the HTTPD task stack on web_server_idf, entity icon and device class readback, per-session `/events` listing, `/events` head, stall, Wi-Fi drop and churn checks, byte-level JSON output A/B, `/events` close pattern churn with observers, REST and the HTTPS 501 check, `/events` idle-then-write, multi-session state fan-out, REST all-domain A/B
 - [`uart_lp.md`](uart_lp.md): LP UART and HP UART internal loopback on the ESP32-C6, P4 and S31 without wires, LP clock and divider limits
 - [`uart_sim.md`](uart_sim.md): UART sensors simulated on a classic ESP32 with loopback and cross-wired UARTs, a Duco ventilation box model on a second UART, RP2 UART pin choice with an in-chip loopback, LengthFrameReader injection for ld2410 and tuya, a PMS5003T fed from the host over the logger port and UART RX under power management, sds011 and mhz19 on virtual_uart buses with no UART at all, Duco node types and per-node mode, time remaining and flow level on virtual_uart, a LengthFrameReader FrameFormat A/B over six components on virtual_uart, LD2451 radar and SMT100 soil sensor simulators on virtual_uart, a DSMR / P1 meter fed from the host over the USB bridge
@@ -93,6 +93,8 @@ One file per component, named after it:
 - [`bmp390.md`](bmp390.md): BMP390/BMP388 register readback, INT data ready rate, start write faults by software NACK or held SDA, and the IDF I2C hang after a held SDA
 - [`ipv6.md`](ipv6.md): IPv6 link-local and SLAAC boot and reconnect timing on ESP32 Wi-Fi, with an injected esp-netif delay that forces the race
 - [`mcp23017.md`](mcp23017.md): MCP23017 IOCON aliasing and INT line behavior (open drain, push-pull, polling) on an ESP8266 with PA to PB jumpers
+- [`pulse_counter.md`](pulse_counter.md): pulse_counter and hlw8012 against exact timer bursts, rates and 2 us glitches on the ESP32, C3 and ESP8266, linked backend symbol check
+- [`rotary_encoder.md`](rotary_encoder.md): rotary_encoder ISR fed quadrature from output pins, 90 deterministic cases, ESP8266 ISR cycle cost, restore across a reboot
 - [`pwm_capture.md`](pwm_capture.md): every LEDC PWM period captured on the same ESP32-C6 through RMT receive and PCNT, with and without power save
 - [`spi.md`](spi.md): SPI bus capture on the same board with no chips (ESP32 SPI3 slave, edge interrupt snapshots on C3, ESP8266 and Pico 2 W), checked and diffed between builds
 - [`heap_alloc.md`](heap_alloc.md): operator new counting, and a ring of allocation callers decoded with addr2line to tell the first run after boot from repeats

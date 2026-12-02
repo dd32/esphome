@@ -209,7 +209,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `crash_report/` (crash buttons, report fetch over the API)
 - `crash_report/quiet_then_subscribe.py` (drains a crash record, then subscribes to logs only after N quiet reboots)
 - `crc32/` (vector header and package)
-- `cse7766/` (API observer with ping)
+- `cse7766/` (API observer with ping, plug counter package, OTA/observe/reboot phase runner, per-entity summary,
+  load wait, simulated chip with tagged cases, parser model and late-line recount)
 - `current_based_sim/` (simulated relays, position and current sensors for current_based, cover packages with learning
   hooks, step driver and runner)
 - `dfrobot_sen0395/` (API driver and case runner)
@@ -241,6 +242,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `gpio_hold/` (ISR pin hold self test with ESP32 and S3 configs)
 - `haier_hon/` (hOn air conditioner simulator on the USB bridge UART, config generator with run-time control method
   buttons, preset, airflow, hvac_action and alarm scenario driver and runner)
+- `hdmi_cec_slwf08/` (SLWF-08 base with a send_frame action, address poll and soak, TV-safe send cases, received
+  frame injection header, frame summary, UART transmit stream checker)
 - `heap_alloc/` (operator new caller recorder, dump saver and decoder, cover cycle driver)
 - `homeassistant_button/` (raw plaintext API client for action calls and wizard inputs, package and runner)
 - `homeassistant_light/` (direct bulb driver, held-report case driver)
@@ -315,6 +318,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
   `shutdown/` shutdown message runner and matcher, `disconnect_latency/` LibreTiny on_disconnect delay hook)
 - `mqtt/dns_boot/` (broker lookup at boot by hostname, IP, unresolvable name and no DNS server, broker restart and Wi-Fi
   drop runners, analyzers)
+- `mww_reload/` (S3-BOX-3 microWakeWord reload bench with on-device wake word WAVs, stream state peek header, driver,
+  runner and per phase summary)
 - `npm1300/` (nPM1300 probe, every-entity and register dump configs, flash and capture runner)
 - `nrf52_tcp_probe/` (TCP and UDP socket probe config, build and log check, API check over Thread)
 - `nrf54_xiao/` (nRF54L preferences across a soft and a probe reset, debug entities, watchdog reset config)
@@ -336,12 +341,15 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `pico_i2c_target/` (Pico 2 W BME280/BMP280 I2C target and DUT configs, runner)
 - `pio_probe/` (Pico 2 W PIO self-sampling probe, `color_correct/` colour correction cases, model and analyzer)
 - `prometheus/` (datetime metrics configs and driver)
+- `pulse_counter/` (timer-driven burst, rate and glitch sequencer for pulse_counter and hlw8012 on ESP32, C3 and ESP8266,
+  backend symbol check configs, runner)
 - `pwm_capture/` (RMT and PCNT period capture header, C6 config, API client with light transitions, runner and window
   totals)
 - `remote_base/` (loopback runner and API log decoder per sent frame)
 - `remote_base/pronto/`, `remote_base/hostharness/` and `remote_base/dumpall/` with `remote_base/ext/` and
   `remote_base/press.py` (Pronto dump A/B, host decode harness, every dumper over a saved corpus)
 - `rmt_budget/` (RMT channel and memory budget case generator, runner, verdict)
+- `rotary_encoder/` (quadrature driver harness with 90 cases, ESP8266 ISR cycle bench and restore check, runner)
 - `rp2_sched_lock/` (IRQ context scheduler stress component, removed item race package, REST churn, loop timing and flow
   runner)
 - `rp2_uart_loop/` (RP2 UART pin owner and in-chip loopback check, config generator, runner)
