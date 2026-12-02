@@ -163,6 +163,10 @@ rp2_web_ble/*.txt
 scd30/*.log
 scd30/run-*.txt
 secrets.yaml
+sendspin_source/*-boot.txt
+sendspin_source/*-dev.txt
+sendspin_source/*-srv.txt
+sendspin_source/rec/
 sensor_filters/sf?*.yaml
 serial_proxy/*.log
 serial_proxy/*.txt
@@ -175,7 +179,10 @@ speaker_idle/cap-*.txt
 speaker_idle/drv-*.txt
 speaker_idle/spkidle*.yaml
 sun/sunesp*.yaml
+sx127x_sim/*-flash.log
 sx127x_sim/*pair/
+sx127x_sim/lp*.yaml
+sx127x_sim/run-*.txt
 tca9548a_real/*-cap.txt
 tca9548a_real/*.log
 tcp_link/*.txt
@@ -217,6 +224,10 @@ web_server/async_bump/img-*.bin
 web_server/churnmix/*.json
 web_server/churnmix/evbody.txt
 web_server/churnmix/ext/components/https_test/certs.h
+web_server/rest_ab/*.jsonl
+web_server/rest_ab/*.log
+web_server/rest_ab/cap-*.txt
+web_server/rest_ab/sse-*.txt
 wifi_outage/*.txt
 wifi_sniff/*.txt
 wpa3_sniff/*.txt

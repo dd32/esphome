@@ -348,6 +348,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `rtttl_edge_tap/` (note onset and release tap)
 - `scd30/` (SCD30 package, clock stretch timer, SDA unstick, runner and counts)
 - `sensor_filters/` (every filter shape with a fixed input sequence, per-board packages and runner)
+- `sendspin_source/` (Sendspin source server with codec choice and client approval, bit-exact S3 loopback tone generator,
+  frame checker, stats summary, runner and flasher)
 - `serial_proxy/` (simulated serial device, raw API client, case suite)
 - `sigma_delta/` (sigma_delta pin density probe, sequence generator, analyzer, runner)
 - `signed_ota/` (C3 config with `verification_keys`, signing and CRC corruption script, OTA sequence runner)
@@ -367,7 +369,7 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `static_buffer/` (`cg.static_buffer` probe components and config)
 - `sun/` (longitude sweep package, runner and checker)
 - `sx127x_sim/` (fake SX1276, SX126x and SX1231, two radios on a simulated air, SPI byte stream recorder and comparer,
-  SX1231 SPI record runner and comparer)
+  SX1231 SPI record runner and comparer, long packet FIFO level model with a config generator, runner and summary)
 - `tca9548a_real/` (mux scan, Wire transaction trace, soft watchdog runner)
 - `tcp_uart/` (multi-client harness component with a request/reply responder on a UART wire or an in-memory pair,
   ESP32 and ESP8266 wire configs, tagged Python clients for load, pool, allow list, idle timeout, churn and stopread)
@@ -410,6 +412,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `web_server/churnmix/` (`/events` close pattern churn with observers and REST, quiet rate run, HTTPS 501 check with a
   bench HTTPS component, summary)
 - `web_server/json_ab.py` (byte-level A/B of every web_server JSON document, with its entity package)
+- `web_server/rest_ab/` (one entity per REST domain with light readback sensors, all-domain REST driver with an
+  `/events` capture, two-build compare and runner)
 - `wifi_channel/` (channel switching with a bench AP)
 - `wifi_outage/` (test router and outage driver with a DHCP release hook)
 - `wifi_restart/` (WPA3 mixed WISP upstream, static IP DUTs with syslog, runner and summary)
