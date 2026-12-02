@@ -162,7 +162,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `ac_dimmer/` (ESP8266 zero cross and gate timing loop harness with noise injection, per window and per phase
   summaries, runner with a web_server load)
 - `api/` (raw plaintext native API client for user defined actions, store_yaml recovery client over Noise or plaintext,
-  `overflow/` API overflow buffer counters with a sensor config generator)
+  `overflow/` API overflow buffer counters with a sensor config generator, `keepalive/` raw keepalive timing client,
+  staggered client set and a held library client)
 - `api_client_synced/` (on_client_synced config generator, API client and reboot timing drivers, late fire, shutdown and
   argument summaries, Home Assistant token renewal)
 - `api_outgoing/` (wake cycle and Wi-Fi drop timing readers)
@@ -319,6 +320,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
 - `nrf54_xiao/` (nRF54L preferences across a soft and a probe reset, debug entities, watchdog reset config)
 - `nrf_pwm_probe/` (self-sampling zephyr_pwm duty and frequency probe, XIAO nRF54LM20A and ItsyBitsy sweeps, serial DFU
   runner)
+- `nrf_rescue/` (test-only external component that sends a failed nRF52 build back to the Adafruit bootloader and
+  keeps a fault, stack and log record in flash, reader build, logger fatal hook patch, serial DFU and capture tools)
 - `online_image/` (server with prefixed misbehaviour cases, PNG, JPEG, BMP and QOI generators, API drivers, first pass
   timer)
 - `openthread_race/` (border router restart race and Wi-Fi drop packages, ESP32-S31 Ethernet border router, PHY power
@@ -400,7 +403,8 @@ Per-topic scripts, each described in the matching `reference/recipes/<component>
   configs, API capture)
 - `uart_tx_break/` (TX break cycle components for ESP32, ESP8266 and LibreTiny with their configs)
 - `udp/` (datagram recorder, `udp.write` payload checker and case driver)
-- `usb_audio/` (URL player)
+- `usb_audio/` (URL player; `idle_p4/` speaker IDLE and drain kit for the ESP32-P4 DEV-KIT host port with uac_host
+  stream op wraps, played-frame and padding logs, phase driver and analyzers)
 - `usb_cdc_acm/` (host driver, Zephyr driver probe)
 - `value_range/` (on_value_range sequence with a restart, runner)
 - `vl53l1x/` (speed sensor timeline package, range-to-speed checker)
