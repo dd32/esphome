@@ -1,4 +1,7 @@
 # Run artifacts the runners write next to their scripts; none of these patterns match a tracked file.
+!improv_wifi/common.yaml
+!improv_wifi/example.yaml
+!improv_wifi/inject.yaml
 .esphome/
 __pycache__/
 ac_dimmer/*.txt
@@ -18,6 +21,8 @@ ble_conn_interval/*.jsonl
 ble_conn_interval/*.log
 ble_conn_interval/cap-*.txt
 ble_conn_interval/ping-*.txt
+ble_relaxed_conn/*.jsonl
+ble_relaxed_conn/*.log
 ble_scan_complete/*.err
 ble_scan_complete/*.txt
 ble_server_stack/*.log
@@ -32,6 +37,10 @@ bt_proxy_ab/handles.json
 canopen/*-a.txt
 canopen/*-b.txt
 canopen/*-events.txt
+canopen/block_transfer/*.log
+canopen/block_transfer/*.txt
+canopen/block_transfer/*.yaml
+canopen/od_handlers/*.txt
 cc1101_long/*.log
 change_triggers/*.err
 change_triggers/*.json
@@ -40,6 +49,12 @@ change_triggers/*.out
 change_triggers/*.txt
 climate_ir_loop/*-*.txt
 climate_ir_loop/*-frames.json
+climate_ir_loop/fujitsu/*-ser.txt
+climate_ir_loop/fujitsu/*.jsonl
+climate_ir_loop/fujitsu/*.log
+climate_ir_loop/tables/*-ser.txt
+climate_ir_loop/tables/*.log
+climate_ir_loop/tables/cir-common.yaml
 climate_ir_loop/whirlpool/w??base.yaml
 climate_ir_loop/whirlpool/w??pr.yaml
 cover_triggers/*.txt
@@ -106,6 +121,9 @@ improv/*-stress.bin
 improv/*.log
 improv_max/*.log
 improv_max/out-*/
+improv_wifi/*.log
+improv_wifi/*.yaml
+improv_wifi/out/
 interval/ivl*.yaml
 ld2420_sim/ldenergy*.yaml
 ld2420_sim/ldsimple*.yaml
@@ -187,6 +205,7 @@ rp2_web_ble/*.pcap
 rp2_web_ble/*.txt
 scd30/*.log
 scd30/run-*.txt
+sched_cb/*.txt
 secrets.yaml
 sendspin_source/*-boot.txt
 sendspin_source/*-dev.txt
@@ -234,8 +253,8 @@ uart_sim/pms_feed/*.log
 uart_sim/pms_feed/*.txt
 uart_sim/virtual_uart/*.log
 uart_sim/virtual_uart/*.states
-usb_audio/idle_p4/cap-*.txt
 usb_audio/idle_p4/*.log
+usb_audio/idle_p4/cap-*.txt
 usb_audio/idle_p4/drv-*.txt
 usb_audio/idle_p4/uaidle*.yaml
 value_range/rng*.yaml
