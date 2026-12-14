@@ -40,6 +40,7 @@ from esphome.components.esp32 import (
     allow_insecure_tls,
     idf_private_headers_cmake,
     idf_version,
+    request_psa_persistent_key_slots,
     require_fatfs,
     require_idf_version,
     require_mbedtls_curve25519,
@@ -1658,6 +1659,54 @@ def test_reconcile_mbedtls_psa_user_config_flag_is_per_machine(
 
 
 @pytest.mark.parametrize(
+    ("requests", "flag"),
+    [
+        pytest.param((), None, id="none"),
+        pytest.param((7,), "-DESPHOME_PSA_PERSISTENT_KEY_SLOTS=7", id="one"),
+        pytest.param((7, 2), "-DESPHOME_PSA_PERSISTENT_KEY_SLOTS=9", id="added_up"),
+    ],
+)
+def test_reconcile_psa_persistent_key_slots(
+    set_core_config: SetCoreConfigCallable,
+    idf_tools_in_tmp: Path,
+    requests: tuple[int, ...],
+    flag: str | None,
+) -> None:
+    """Requests add up and reach the PSA user config header as one define; without
+    any the header drops PSA storage and keeps one cache slot."""
+    set_core_config(PlatformFramework.ESP32_IDF)
+    CORE.toolchain = Toolchain.ESP_IDF
+    _seed_mbedtls(net=_WIFI)
+    for count in requests:
+        request_psa_persistent_key_slots(count)
+
+    asyncio.run(_reconcile_mbedtls_sdkconfig())
+
+    flags = {f for f in CORE.build_flags if "ESPHOME_PSA_PERSISTENT_KEY_SLOTS" in f}
+    assert flags == ({flag} if flag else set())
+
+
+@pytest.mark.parametrize("count", [0, -1])
+def test_request_psa_persistent_key_slots_rejects_no_slots(count: int) -> None:
+    _seed_mbedtls()
+    with pytest.raises(ValueError, match="at least 1"):
+        request_psa_persistent_key_slots(count)
+
+
+def test_request_psa_persistent_key_slots_after_reconcile_raises(
+    set_core_config: SetCoreConfigCallable, idf_tools_in_tmp: Path
+) -> None:
+    """A late request would leave PSA storage compiled out, so it fails the build."""
+    set_core_config(PlatformFramework.ESP32_IDF)
+    CORE.toolchain = Toolchain.ESP_IDF
+    _seed_mbedtls(net=_WIFI)
+    asyncio.run(_reconcile_mbedtls_sdkconfig())
+
+    with pytest.raises(ValueError, match="call it from to_code"):
+        request_psa_persistent_key_slots(7)
+
+
+@pytest.mark.parametrize(
     ("framework", "toolchain", "idf"),
     [
         pytest.param(
@@ -1886,8 +1935,8 @@ def _tls_compiled_out(sdkconfig: dict[str, Any]) -> bool:
             "exclusion_reincludes_nextion.yaml", False, False, False, id="nextion"
         ),
         pytest.param("mbedtls_tls_wifi_eap.yaml", False, False, True, id="wifi_eap"),
-        # zigbee needs neither TLS nor ECP
-        pytest.param("tls_zigbee_c6.yaml", True, True, True, id="zigbee"),
+        # zigbee needs no TLS, but keeps ECP for its Curve25519 key exchange
+        pytest.param("tls_zigbee_c6.yaml", True, False, True, id="zigbee"),
         # A raw bundle keeps the TLS role but no longer compiles esp-tls.
         pytest.param(
             "certificate_bundle_sdkconfig.yaml", False, False, True, id="raw_bundle"
@@ -3101,6 +3150,8 @@ def test_mbedtls_tls_zigbee_keeps_only_what_it_uses(
     generate_main(component_config_path("tls_zigbee_c6.yaml"))
     sdkconfig = CORE.data[KEY_ESP32][KEY_SDKCONFIG_OPTIONS]
     assert _tls_compiled_out(sdkconfig)
+    # esp-zigbee-sdk 2.1's dynamic link key exchange needs Curve25519
+    assert sdkconfig.get("CONFIG_MBEDTLS_ECP_DP_CURVE25519_ENABLED") is True
     assert tuple(sdkconfig.get(name) for name in _TLS_SERVER_OPTIONS) == (None, None)
     for name in MBEDTLS_TLS_EXTRA_OPTIONS:
         assert sdkconfig.get(name) is (None if name in _CCM_EXTRAS else False)
